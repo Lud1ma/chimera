@@ -73,8 +73,17 @@ module chimera_top_wrapper
   input  logic      [ExtClusters-1:0]                  pmu_rst_clusters_ni,
   input  logic      [ExtClusters-1:0]                  pmu_clkgate_en_clusters_i,  // TODO: lleone
   input  logic      [ExtClusters-1:0]                  pmu_iso_en_clusters_i,
-  output logic      [ExtClusters-1:0]                  pmu_iso_ack_clusters_o
+  output logic      [ExtClusters-1:0]                  pmu_iso_ack_clusters_o,
 
+  // USB interface
+  input logic                                          usb_clk_i,
+  input logic                                          usb_rst_ni,
+  input logic       [UsbNumPorts-1:0]                  usb_dm_i,
+  output logic      [UsbNumPorts-1:0]                  usb_dm_o,
+  output logic      [UsbNumPorts-1:0]                  usb_dm_oe_o,
+  input logic       [UsbNumPorts-1:0]                  usb_dp_i,
+  output logic      [UsbNumPorts-1:0]                  usb_dp_o,
+  output logic      [UsbNumPorts-1:0]                  usb_dp_oe_o
 );
 
   `include "common_cells/registers.svh"
@@ -219,14 +228,15 @@ module chimera_top_wrapper
     .vga_red_o        (),
     .vga_green_o      (),
     .vga_blue_o       (),
-    .usb_clk_i        ('0),
-    .usb_rst_ni       ('1),
-    .usb_dm_i         ('0),
-    .usb_dm_o         (),
-    .usb_dm_oe_o      (),
-    .usb_dp_i         ('0),
-    .usb_dp_o         (),
-    .usb_dp_oe_o      ()
+    // USB interface
+    .usb_clk_i,
+    .usb_rst_ni,
+    .usb_dm_i,
+    .usb_dm_o,
+    .usb_dm_oe_o,
+    .usb_dp_i,
+    .usb_dp_o,
+    .usb_dp_oe_o
   );
 
 
